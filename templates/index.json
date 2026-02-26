@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "hero": {
+      "type": "food-hero",
+      "settings": {
+        "eyebrow": "Fresh, Flavorful, Fast",
+        "heading": "Discover food that makes every bite memorable.",
+        "description": "From comforting curries to handcrafted desserts, Food Trails brings your favorite cuisines to one vibrant table.",
+        "cta_text": "Explore Menu"
+      }
+    },
+    "featured": {
+      "type": "featured-dishes",
+      "settings": {
+        "label": "Top Picks",
+        "heading": "Featured Dishes"
+      },
+      "blocks": {
+        "dish_1": {
+          "type": "dish",
+          "settings": {
+            "title": "Butter Chicken Bowl",
+            "description": "Creamy tomato curry, basmati rice, and fresh herbs."
+          }
+        },
+        "dish_2": {
+          "type": "dish",
+          "settings": {
+            "title": "Classic Basil Pasta",
+            "description": "Al dente pasta tossed with basil pesto and cherry tomatoes."
+          }
+        },
+        "dish_3": {
+          "type": "dish",
+          "settings": {
+            "title": "Chocolate Lava Cake",
+            "description": "Warm center, rich cocoa, and vanilla cream on top."
+          }
+        }
+      },
+      "block_order": ["dish_1", "dish_2", "dish_3"]
+    },
+    "menu": {
+      "type": "food-menu",
+      "settings": {
+        "label": "Our Menu",
+        "heading": "Choose Your Favorite Category"
+      },
+      "blocks": {
+        "item_1": {"type": "item", "settings": {"category": "Indian", "name": "Paneer Tikka Platter", "description": "Char-grilled paneer cubes with mint chutney and salad.", "price": "$12.90"}},
+        "item_2": {"type": "item", "settings": {"category": "Chinese", "name": "Chilli Garlic Noodles", "description": "Wok-tossed noodles with crunchy vegetables and chili oil.", "price": "$11.20"}},
+        "item_3": {"type": "item", "settings": {"category": "Italian", "name": "Margherita Pizza", "description": "Wood-fired pizza with mozzarella, basil, and tomato sauce.", "price": "$12.00"}},
+        "item_4": {"type": "item", "settings": {"category": "Fast Food", "name": "Smoky Cheese Burger", "description": "Juicy grilled patty, cheddar, lettuce, and house sauce.", "price": "$10.80"}},
+        "item_5": {"type": "item", "settings": {"category": "Desserts", "name": "Berry Cheesecake", "description": "Creamy baked cheesecake with seasonal berry compote.", "price": "$7.80"}},
+        "item_6": {"type": "item", "settings": {"category": "Drinks", "name": "Mango Lassi", "description": "Refreshing yogurt drink blended with ripe mango pulp.", "price": "$4.90"}}
+      },
+      "block_order": ["item_1", "item_2", "item_3", "item_4", "item_5", "item_6"]
+    },
+    "about": {
+      "type": "about-food",
+      "settings": {
+        "label": "Who We Are",
+        "heading": "A modern food destination built for every craving.",
+        "paragraph_1": "Food Trails is designed for food lovers who enjoy variety and quality. We curate dishes from beloved cuisines and serve them through a clean, fast, and delightful digital experience.",
+        "paragraph_2": "Whether you're planning lunch, dinner, or a sweet treat break, our menu keeps things fresh with chef-inspired recipes and premium ingredients."
+      }
+    },
+    "contact": {
+      "type": "contact-food",
+      "settings": {
+        "label": "Get in Touch",
+        "heading": "Contact Food Trails",
+        "description": "Have feedback, partnership ideas, or a custom catering request? Send us a message and our team will get back to you.",
+        "button_text": "Send Message"
+      }
+    }
+  },
+  "order": ["hero", "featured", "menu", "about", "contact"]
+}

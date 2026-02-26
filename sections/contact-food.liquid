@@ -1,0 +1,42 @@
+<footer class="contact section" id="contact" aria-labelledby="contactTitle">
+  <div class="container contact-layout">
+    <div>
+      <p>{{ section.settings.label }}</p>
+      <h2 id="contactTitle">{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.description }}</p>
+      {% render 'social-links' %}
+    </div>
+
+    {% form 'contact', class: 'contact-form', id: 'contactForm' %}
+      <label for="ContactFormName">Name</label>
+      <input type="text" id="ContactFormName" name="contact[name]" placeholder="Your full name" required>
+
+      <label for="ContactFormEmail">Email</label>
+      <input type="email" id="ContactFormEmail" name="contact[email]" placeholder="you@example.com" required>
+
+      <label for="ContactFormMessage">Message</label>
+      <textarea id="ContactFormMessage" name="contact[body]" rows="4" placeholder="Write your message" required></textarea>
+
+      <button type="submit" class="btn btn-primary">{{ section.settings.button_text }}</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite">
+        {% if form.posted_successfully? %}
+          Thanks! Your message has been received.
+        {% endif %}
+      </p>
+    {% endform %}
+  </div>
+  <p class="copyright">© <span id="year"></span> {{ shop.name }}. All rights reserved.</p>
+</footer>
+
+{% schema %}
+{
+  "name": "Contact Food",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Get in Touch" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Contact Food Trails" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Have feedback, partnership ideas, or a custom catering request? Send us a message." },
+    { "type": "text", "id": "button_text", "label": "Button text", "default": "Send Message" }
+  ],
+  "presets": [{ "name": "Contact Food" }]
+}
+{% endschema %}
