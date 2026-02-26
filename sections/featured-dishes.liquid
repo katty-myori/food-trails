@@ -1,0 +1,47 @@
+<section class="featured section container" aria-labelledby="featuredTitle">
+  <div class="section-heading">
+    <p>{{ section.settings.label }}</p>
+    <h2 id="featuredTitle">{{ section.settings.heading }}</h2>
+  </div>
+  <div class="featured-grid">
+    {% for block in section.blocks %}
+      <article class="food-card" {{ block.shopify_attributes }}>
+        {% if block.settings.image != blank %}
+          {{ block.settings.image | image_url: width: 900 | image_tag: alt: block.settings.title, loading: 'lazy' }}
+        {% endif %}
+        <div class="card-content">
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.description }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Dishes",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Top Picks" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Featured Dishes" }
+  ],
+  "blocks": [
+    {
+      "type": "dish",
+      "name": "Dish",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Dish title" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Dish description" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Featured Dishes",
+      "blocks": [{ "type": "dish" }, { "type": "dish" }, { "type": "dish" }]
+    }
+  ]
+}
+{% endschema %}

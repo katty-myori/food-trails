@@ -1,0 +1,30 @@
+<section class="about section container" id="about" aria-labelledby="aboutTitle">
+  <div
+    class="about-image"
+    role="img"
+    aria-label="Chef preparing food"
+    {% if section.settings.image != blank %}
+      style="background-image: linear-gradient(rgba(255, 159, 67, 0.2), rgba(255, 159, 67, 0.2)), url('{{ section.settings.image | image_url: width: 1000 }}');"
+    {% endif %}
+  ></div>
+  <div class="about-content">
+    <p>{{ section.settings.label }}</p>
+    <h2 id="aboutTitle">{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.paragraph_1 }}</p>
+    <p>{{ section.settings.paragraph_2 }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Food",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Who We Are" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A modern food destination built for every craving." },
+    { "type": "textarea", "id": "paragraph_1", "label": "Paragraph 1", "default": "Food Trails is designed for food lovers who enjoy variety and quality." },
+    { "type": "textarea", "id": "paragraph_2", "label": "Paragraph 2", "default": "Whether you're planning lunch, dinner, or a sweet treat break, our menu keeps things fresh." },
+    { "type": "image_picker", "id": "image", "label": "About image" }
+  ],
+  "presets": [{ "name": "About Food" }]
+}
+{% endschema %}
